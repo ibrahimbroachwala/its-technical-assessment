@@ -7,4 +7,5 @@ abstract final class AppColors {
   static const Color backgroundColor = Color(0xFFF3E9D7);
   static const Color textColor = Color(0xFF000000);
   static const Color accentColor = Color(0xFF8A5A33);
+  static const Color white = Color(0xFFFFFFFF);
 }
