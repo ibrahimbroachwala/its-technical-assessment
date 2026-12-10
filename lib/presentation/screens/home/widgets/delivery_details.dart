@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../domain/entities/delivery.dart';
+import '../../../../router/route_names.dart';
 import '../../../../services/location/location_service.dart';
 import '../../../../utils/extensions.dart';
 import '../../../controllers/delivery_controller.dart';
@@ -143,8 +145,9 @@ class DeliveryDetailsSheet extends ConsumerWidget {
                 horizontalSpace(8),
                 Flexible(
                   child: AppButton(
+                    isDisabled: delivery.deliveryStatus == DeliveryStatus.delivered,
                     onPressed: () {
-                      ref.read(deliveryControllerProvider.notifier).markDelivered(delivery);
+                      context.push(RouteNames.qr);
                     },
                     label: '⛶  Scan QR',
                   ),

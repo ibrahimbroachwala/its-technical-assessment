@@ -1,8 +1,1 @@
-{
-  "firestore": {
-    "database": "(default)",
-    "location": "asia-south1",
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  }
-}
+{"firestore":{"database":"(default)","location":"asia-south1","rules":"firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"deliverytracker110","appId":"1:444493176980:android:4aa5fb9fa50dbbb83dd481","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"deliverytracker110","appId":"1:444493176980:ios:280e6c3d7e71557a3dd481","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"deliverytracker110","configurations":{"android":"1:444493176980:android:4aa5fb9fa50dbbb83dd481","ios":"1:444493176980:ios:280e6c3d7e71557a3dd481"}}}}}}

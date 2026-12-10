@@ -11,8 +11,8 @@ part 'location_service.g.dart';
 // 19.2213937, 73.1123818
 
 @riverpod
-Future<Position> userLocation(Ref ref) async {
-  bool hasPermission = await checkLocationPermissions();
+FutureOr<LatLong> userLocation(Ref ref) async {
+  final hasPermission = await checkLocationPermissions();
 
   if (hasPermission == false) {
     throw Future.error('Location permissions are denied');
@@ -22,7 +22,21 @@ Future<Position> userLocation(Ref ref) async {
 
   // When we reach here, permissions are granted and we can
   // continue accessing the position of the device.
-  return Geolocator.getCurrentPosition(locationSettings: locationSettings);
+  final position = await Geolocator.getCurrentPosition(locationSettings: locationSettings);
+
+  return LatLong(latitude: position.latitude, longitude: position.longitude);
+}
+
+//Geofencing
+double distanceBetween(LatLong position1, LatLong position2) {
+  final distanceInMeters = Geolocator.distanceBetween(
+    position1.latitude,
+    position1.longitude,
+    position2.latitude,
+    position2.longitude,
+  );
+
+  return distanceInMeters;
 }
 
 //Geofencing

@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 
 import 'app_text.dart';
 
-class AppButton extends StatefulWidget {
+class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
     required this.onPressed,
     this.label = 'App Button',
     this.backgroundColor,
     this.labelColor,
+    this.isDisabled = false,
   });
 
   final VoidCallback onPressed;
@@ -17,24 +18,26 @@ class AppButton extends StatefulWidget {
   final bool isEnabled = true;
   final Color? backgroundColor;
   final Color? labelColor;
+  final bool isDisabled;
 
-  @override
-  State<AppButton> createState() => _AppButtonState();
-}
-
-class _AppButtonState extends State<AppButton> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: ElevatedButton(
-        onPressed: widget.onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: widget.backgroundColor ?? AppColors.accentColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: IgnorePointer(
+        ignoring: isDisabled,
+        child: Opacity(
+          opacity: isDisabled ? 0.5 : 1,
+          child: ElevatedButton(
+            onPressed: onPressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: backgroundColor ?? AppColors.accentColor,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            ),
+            child: Text(label, style: AppTextStyles.p3.bold.colored(labelColor ?? AppColors.white)),
+          ),
         ),
-        child: Text(widget.label, style: AppTextStyles.p3.bold.colored(widget.labelColor ?? AppColors.white)),
       ),
     );
   }

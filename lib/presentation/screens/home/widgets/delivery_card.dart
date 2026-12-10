@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../domain/entities/delivery.dart';
-import '../../../../domain/providers/delivery_providers.dart';
+import '../../../../router/route_names.dart';
 import '../../../../services/location/location_service.dart';
+import '../../../../services/logging_service/logger.dart';
 import '../../../../utils/extensions.dart';
-import '../../../controllers/delivery_controller.dart';
 import '../../../styles/app_buttons.dart';
+import '../../../styles/app_chip.dart';
 import '../../../styles/app_colors.dart';
 import '../../../styles/app_text.dart';
 import 'delivery_details.dart';
 
 class DeliveryCard extends ConsumerWidget {
-  const DeliveryCard({super.key, required this.delivery});
+  const DeliveryCard({required this.delivery, super.key});
 
   final Delivery delivery;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    logDebug('building deliverycard #${delivery.hofIts}');
     return InkWell(
       onTap: () {
         showDeliveryDetailsBottomSheet(context, delivery);
@@ -45,15 +48,41 @@ class DeliveryCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Chip(
-                  padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 2.0),
-                  label: Text(delivery.deliveryStatus.name.toUpperCase(), style: AppTextStyles.p6.fontS(10).bold),
+                AppChip(
+                  label: delivery.deliveryStatus.name.toUpperCase(),
                   backgroundColor: delivery.deliveryStatus.color,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32.0)),
                 ),
               ],
             ),
+            verticalSpace(8),
             Text('📍 ${delivery.address}', style: AppTextStyles.p4),
+
+            Consumer(
+              builder: (context, ref, _) {
+                final userLocation = ref.watch(userLocationProvider);
+                final userLatLong = LatLong(
+                  latitude: userLocation.value?.latitude ?? 0,
+                  longitude: userLocation.value?.longitude ?? 0,
+                );
+                final deliveryLatLong = LatLong(
+                  latitude: delivery.position.latitude,
+                  longitude: delivery.position.longitude,
+                );
+
+                final showDistance = userLocation.value != null;
+                final distance = distanceBetween(userLatLong, deliveryLatLong);
+
+                return Text(
+                  !showDistance ? '➤ Fetching location...' : ' ➤ ${(distance / 1000).toStringAsFixed(2)}km away',
+                  style: AppTextStyles.label,
+                );
+              },
+            ),
+
+            if (delivery.lastDeliveryAttempt?.failureReason != null) ...[
+              Text('📄 ${delivery.lastDeliveryAttempt?.failureReason}', style: AppTextStyles.p4.bold),
+              verticalSpace(8),
+            ],
             verticalSpace(8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -71,8 +100,9 @@ class DeliveryCard extends ConsumerWidget {
                 horizontalSpace(8),
                 Flexible(
                   child: AppButton(
+                    isDisabled: delivery.deliveryStatus == DeliveryStatus.delivered,
                     onPressed: () {
-                      ref.read(deliveryControllerProvider.notifier).markDelivered(delivery);
+                      context.push(RouteNames.qr);
                     },
                     label: '⛶  Scan QR',
                   ),

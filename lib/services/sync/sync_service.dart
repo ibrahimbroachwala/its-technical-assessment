@@ -1,17 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/entities/sync_status.dart';
 import '../../domain/providers/delivery_providers.dart';
 import '../connectivity/connectivity_service.dart';
+import '../logging_service/logger.dart';
 
 part 'sync_service.g.dart';
-
-@Riverpod(keepAlive: true)
-Future<int> unsyncedCount(Ref ref) async {
-  final localData = await ref.watch(localDeliveryRepositoryProvider).getDeliveries();
-  return localData.where((element) => !element.isSynced).toList().length;
-}
 
 @Riverpod(keepAlive: true)
 class SyncService extends _$SyncService {
@@ -22,38 +16,42 @@ class SyncService extends _$SyncService {
   }
 
   Future<void> syncData() async {
-    debugPrint('syncdata called');
+    if (state.isLoading) return;
+    if (!(ref.watch(isOnlineProvider).value ?? false)) {
+      state = AsyncData(SyncStatus.pending);
+      return;
+    }
+
+    logDebug('syncData called');
+
     final localDataRef = ref.read(localDeliveryRepositoryProvider);
     final remoteDatRef = ref.read(remoteDeliveryRepositoryProvider);
 
     state = const AsyncValue.loading();
 
-    final localData = await ref.watch(localDeliveryRepositoryProvider).getDeliveries();
+    final localData = await localDataRef.getDeliveries();
 
-    state = await AsyncValue.guard(() async {
+    try {
       for (final delivery in localData) {
         if (!delivery.isSynced) {
-          debugPrint('Found unsynced delivery');
-          //update remote ref with new delivery status
+          logDebug('unsynced delivery ${delivery.hofIts}');
           await remoteDatRef.updateDelivery(delivery);
-
-          //Udpate local copy with isSynced = true
+          logDebug('updated remote ${delivery.hofIts}');
           await localDataRef.updateDelivery(delivery.copyWith(isSynced: true));
+          logDebug('udpated local ${delivery.hofIts}');
         }
       }
-      return SyncStatus.synced;
-    });
+      state = AsyncData(SyncStatus.synced);
+    } catch (e, s) {
+      state = AsyncError(e, s);
+    }
+
+    logDebug('Sync result: $state');
   }
 
   void setupSyncListener() {
-    ref.watch(isOnlineProvider).whenData((value) {
-      syncData();
-    });
-
-    ref.watch(unsyncedCountProvider).whenData((value) {
-      if (value > 0) {
-        state = const AsyncData(SyncStatus.pending);
-      }
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value ?? false) syncData();
     });
   }
 }

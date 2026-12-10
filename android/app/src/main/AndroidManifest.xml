@@ -21,7 +21,7 @@
     </queries>
 
     <application
-        android:label="delivery_tracker"
+        android:label="Delivery Tracker"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

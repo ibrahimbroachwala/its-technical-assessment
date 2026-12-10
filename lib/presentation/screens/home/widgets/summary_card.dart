@@ -47,7 +47,7 @@ class SummaryCard extends ConsumerWidget {
                       child: Column(
                         children: [
                           Text('$assigned', style: AppTextStyles.h2),
-                          Text('Assigned', style: AppTextStyles.p5),
+                          Text('Assigned', style: AppTextStyles.label),
                         ],
                       ),
                     ),
@@ -65,7 +65,7 @@ class SummaryCard extends ConsumerWidget {
                       child: Column(
                         children: [
                           Text('$delivered', style: AppTextStyles.h2),
-                          Text('Delivered', style: AppTextStyles.p5),
+                          Text('Delivered', style: AppTextStyles.label),
                         ],
                       ),
                     ),
@@ -83,7 +83,7 @@ class SummaryCard extends ConsumerWidget {
                       child: Column(
                         children: [
                           Text('$failed', style: AppTextStyles.h2),
-                          Text('Failed', style: AppTextStyles.p5),
+                          Text('Failed', style: AppTextStyles.label),
                         ],
                       ),
                     ),

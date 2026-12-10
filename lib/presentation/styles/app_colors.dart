@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/material.dart';
+
 /// Custom colors for the app
 abstract final class AppColors {
   static const Color primaryColor = Color(0xFF4B3621);
@@ -8,4 +10,6 @@ abstract final class AppColors {
   static const Color textColor = Color(0xFF000000);
   static const Color accentColor = Color(0xFF8A5A33);
   static const Color white = Color(0xFFFFFFFF);
+
+  static Color green = Colors.green[300]!;
 }

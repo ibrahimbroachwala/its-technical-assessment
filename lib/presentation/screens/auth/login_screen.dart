@@ -8,6 +8,7 @@ import '../../controllers/login_controller.dart';
 import '../../styles/app_buttons.dart';
 
 import '../../styles/app_text.dart';
+import '../../styles/app_toast.dart';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -31,7 +32,7 @@ class LoginForm extends ConsumerWidget {
 
     ref.listen<AsyncValue<void>>(loginControllerProvider, (previous, next) {
       if (next is AsyncError) {
-        Toastification().show(context: context, title: Text(next.error.toString()), type: ToastificationType.error);
+        AppToast.showErrorToast(context: context, title: next.error.toString());
       }
     });
 

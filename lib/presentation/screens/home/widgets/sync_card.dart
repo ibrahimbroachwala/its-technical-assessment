@@ -27,6 +27,7 @@ class SynCard extends ConsumerWidget {
         padding: const EdgeInsets.all(12.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -47,7 +48,7 @@ class SynCard extends ConsumerWidget {
                         width: 8,
                       ),
                       horizontalSpace(4),
-                      Text(isOnline ? 'Online' : 'Offline'),
+                      Text(isOnline ? 'Online' : 'Offline', style: AppTextStyles.p4),
                     ],
                   ),
                 ),
@@ -57,8 +58,11 @@ class SynCard extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: syncservice.when(
                 data: (data) {
+                  if (data == SyncStatus.pending) {
+                    return Text('⏳ Deliveries pending to be synced', style: AppTextStyles.p4);
+                  }
                   if (data == SyncStatus.synced) {
-                    return Text('✅ Everything is synced', style: AppTextStyles.p4);
+                    return Text('✔ Everything is synced', style: AppTextStyles.p4);
                   }
                   return const SizedBox.shrink();
                 },

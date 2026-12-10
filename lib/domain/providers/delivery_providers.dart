@@ -1,12 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/datasource/firestore_api.dart';
 import '../../data/repositories/local_repository.dart';
 import '../../data/repositories/remote_repository.dart';
-import '../entities/delivery.dart';
 import '../repositories/delivery_repository.dart';
-import 'shared_pref_provider.dart';
 
 part 'delivery_providers.g.dart';
 
@@ -15,12 +14,13 @@ FirestoreAPI firestoreApi(Ref ref) {
   return FirestoreAPI(FirebaseFirestore.instance);
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 DeliveryRepository localDeliveryRepository(Ref ref) {
-  return LocalDeliveryRepository(ref.watch(sharedPreferencesProvider));
+  final box = Hive.box<String>(LocalDeliveryRepository.boxName);
+  return LocalDeliveryRepository(box);
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 DeliveryRepository remoteDeliveryRepository(Ref ref) {
   return RemoteDeliveryRepository(ref.watch(firestoreApiProvider));
 }

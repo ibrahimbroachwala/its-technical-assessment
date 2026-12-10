@@ -9,54 +9,6 @@ part of 'delivery_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(localDeliveryRepository)
-final localDeliveryRepositoryProvider = LocalDeliveryRepositoryProvider._();
-
-final class LocalDeliveryRepositoryProvider
-    extends
-        $FunctionalProvider<
-          DeliveryRepository,
-          DeliveryRepository,
-          DeliveryRepository
-        >
-    with $Provider<DeliveryRepository> {
-  LocalDeliveryRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'localDeliveryRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$localDeliveryRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<DeliveryRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  DeliveryRepository create(Ref ref) {
-    return localDeliveryRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(DeliveryRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<DeliveryRepository>(value),
-    );
-  }
-}
-
-String _$localDeliveryRepositoryHash() =>
-    r'97dc704bbd2697da4370b126e5ff988547d637bd';
-
 @ProviderFor(firestoreApi)
 final firestoreApiProvider = FirestoreApiProvider._();
 
@@ -98,6 +50,54 @@ final class FirestoreApiProvider
 
 String _$firestoreApiHash() => r'36701728f4ab68ad196e6319ab2e3ecf5a7407b3';
 
+@ProviderFor(localDeliveryRepository)
+final localDeliveryRepositoryProvider = LocalDeliveryRepositoryProvider._();
+
+final class LocalDeliveryRepositoryProvider
+    extends
+        $FunctionalProvider<
+          DeliveryRepository,
+          DeliveryRepository,
+          DeliveryRepository
+        >
+    with $Provider<DeliveryRepository> {
+  LocalDeliveryRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'localDeliveryRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$localDeliveryRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeliveryRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DeliveryRepository create(Ref ref) {
+    return localDeliveryRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeliveryRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeliveryRepository>(value),
+    );
+  }
+}
+
+String _$localDeliveryRepositoryHash() =>
+    r'9a0cf1d41fc6070a6f1e7c2e9a5a7a9d0e038c97';
+
 @ProviderFor(remoteDeliveryRepository)
 final remoteDeliveryRepositoryProvider = RemoteDeliveryRepositoryProvider._();
 
@@ -115,7 +115,7 @@ final class RemoteDeliveryRepositoryProvider
         argument: null,
         retry: null,
         name: r'remoteDeliveryRepositoryProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -144,4 +144,4 @@ final class RemoteDeliveryRepositoryProvider
 }
 
 String _$remoteDeliveryRepositoryHash() =>
-    r'3b65b6c6bd513629d3c2e04d7afec4bd772d54a9';
+    r'589d681e8ea40900da727eea3976e69dd0eb4e7d';

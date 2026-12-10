@@ -40,4 +40,4 @@ final class IsOnlineProvider
   }
 }
 
-String _$isOnlineHash() => r'c8bbd91100b3cfef1a779fc56dd84468e46bd3e5';
+String _$isOnlineHash() => r'68d6fea965c1910fbb00422bcd531ab3c6724727';

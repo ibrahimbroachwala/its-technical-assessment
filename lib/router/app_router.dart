@@ -8,6 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:delivery_tracker/presentation/screens/auth/login_screen.dart';
 import 'package:delivery_tracker/presentation/screens/home/home_screen.dart';
 import '../presentation/screens/map/map_screen.dart';
+import '../presentation/screens/qr_scanner/qr_scanner_screen.dart';
 import 'route_names.dart';
 
 part 'app_router.g.dart';
@@ -33,6 +34,7 @@ RouterConfig<Object> appRouter(Ref ref) {
       GoRoute(path: RoutePaths.login, name: RouteNames.login, builder: (context, state) => LoginScreen()),
       GoRoute(path: RoutePaths.home, name: RouteNames.home, builder: (context, state) => const HomeScreen()),
       GoRoute(path: RoutePaths.map, name: RouteNames.map, builder: (context, state) => const MapScreen()),
+      GoRoute(path: RoutePaths.qr, name: RouteNames.qr, builder: (context, state) => const QrScannerScreen()),
     ],
   );
 }

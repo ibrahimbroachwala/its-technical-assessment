@@ -13,9 +13,8 @@ part of 'location_service.dart';
 final userLocationProvider = UserLocationProvider._();
 
 final class UserLocationProvider
-    extends
-        $FunctionalProvider<AsyncValue<Position>, Position, FutureOr<Position>>
-    with $FutureModifier<Position>, $FutureProvider<Position> {
+    extends $FunctionalProvider<AsyncValue<LatLong>, LatLong, FutureOr<LatLong>>
+    with $FutureModifier<LatLong>, $FutureProvider<LatLong> {
   UserLocationProvider._()
     : super(
         from: null,
@@ -32,13 +31,13 @@ final class UserLocationProvider
 
   @$internal
   @override
-  $FutureProviderElement<Position> $createElement($ProviderPointer pointer) =>
+  $FutureProviderElement<LatLong> $createElement($ProviderPointer pointer) =>
       $FutureProviderElement(pointer);
 
   @override
-  FutureOr<Position> create(Ref ref) {
+  FutureOr<LatLong> create(Ref ref) {
     return userLocation(ref);
   }
 }
 
-String _$userLocationHash() => r'5d4b3ef21d322c46a8c842f972c40e0824e6615c';
+String _$userLocationHash() => r'f0880e27829768d0b563b4acdf1d0ae01cdebac9';
