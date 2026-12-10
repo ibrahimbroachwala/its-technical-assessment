@@ -27,7 +27,10 @@ class DeliveryController extends _$DeliveryController {
     final updatedDelivery = delivery.copyWith(isSynced: false, deliveryStatus: DeliveryStatus.delivered);
 
     await localrepo.updateDelivery(updatedDelivery);
-    await syncRef.syncData();
+    
+    //Sync parallelly
+    unawaited(syncRef.syncData());
+  
     unawaited(refreshDeliveries());
   }
 }

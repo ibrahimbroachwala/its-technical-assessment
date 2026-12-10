@@ -13,6 +13,7 @@ class LocalDeliveryRepository implements DeliveryRepository {
 
   final SharedPreferences prefs;
 
+  @override
   Future<void> updateDelivery(Delivery delivery) async {
     debugPrint('UpdateDelivery Called');
 
@@ -35,6 +36,7 @@ class LocalDeliveryRepository implements DeliveryRepository {
     await prefs.setStringList('delivery_list', updatedList);
   }
 
+  @override
   Future<List<Delivery>> getDeliveries() async {
     final jsonStringList = prefs.getStringList('delivery_list');
 

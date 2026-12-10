@@ -19,10 +19,11 @@ class FirestoreAPI {
     return querySnapshot.docs.map((doc) => doc.data()).toList();
   }
 
-  @override
   Future<void> pushDeliveries() async {
     try {
-      await Future.wait(DELIVERIES.map((delivery) => _firestore.collection('deliveries').doc(delivery.id).set(delivery.toMap())));
+      await Future.wait(
+        DELIVERIES.map((delivery) => _firestore.collection('deliveries').doc(delivery.id).set(delivery.toMap())),
+      );
     } catch (e) {
       print('Error pushing deliveries: $e');
     }

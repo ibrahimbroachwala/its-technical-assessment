@@ -21,10 +21,10 @@ class SynCard extends ConsumerWidget {
     });
 
     return Container(
-      margin: EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: AppColors.white),
       child: Padding(
-        padding: EdgeInsets.all(12.0),
+        padding: const EdgeInsets.all(12.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -33,7 +33,7 @@ class SynCard extends ConsumerWidget {
               children: [
                 Text('Sync Status', style: AppTextStyles.h3),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: isOnline ? Colors.green.withAlpha(100) : Colors.grey.withAlpha(100),
                     borderRadius: BorderRadius.circular(32),
@@ -58,18 +58,12 @@ class SynCard extends ConsumerWidget {
               child: syncservice.when(
                 data: (data) {
                   if (data == SyncStatus.synced) {
-                    return Row(
-                      children: [
-                        const Icon(Icons.check_circle, color: Colors.green, size: 16),
-                        horizontalSpace(4),
-                        Text('Everything is synced', style: AppTextStyles.label),
-                      ],
-                    );
+                    return Text('✅ Everything is synced', style: AppTextStyles.p4);
                   }
                   return const SizedBox.shrink();
                 },
-                loading: () => Text('Sync in progress', style: AppTextStyles.label),
-                error: (error, stackTrace) => Text('Sync failed', style: AppTextStyles.label),
+                loading: () => Text('⟳ Sync in progress', style: AppTextStyles.p4),
+                error: (error, stackTrace) => Text('Sync failed', style: AppTextStyles.p4),
               ),
             ),
           ],

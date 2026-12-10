@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../../domain/providers/delivery_providers.dart';
 import '../../../router/route_names.dart';
 import '../../../services/location/location_service.dart';
+import '../../../utils/extensions.dart';
 import '../../controllers/delivery_controller.dart';
 import '../../controllers/login_controller.dart';
 import '../../styles/app_buttons.dart';
 import '../../styles/app_colors.dart';
 import '../../styles/app_text.dart';
-import '../../widgets/delivery_card.dart';
+import 'widgets/delivery_card.dart';
+import 'widgets/summary_card.dart';
 import 'widgets/sync_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -24,11 +26,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Call the syncData method after the first frame is rendered
-      ref.read(userLocationProvider.future).then((position) {
-        print('User location: ${position.latitude}, ${position.longitude}');
-      });
-
       // Push seed data to local storage
       try {
         ref.read(remoteDeliveryRepositoryProvider).pushDeliveries();
@@ -44,11 +41,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           context.push(RouteNames.map);
         },
-        child: Icon(Icons.map),
+        backgroundColor: AppColors.primaryColor,
+        label: Text('Open Map', style: AppTextStyles.p2.colored(AppColors.white)),
+        icon: Icon(Icons.map_rounded, color: AppColors.white),
       ),
       appBar: AppBar(
         backgroundColor: AppColors.backgroundColor,
@@ -65,8 +64,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SynCard(),
-
+            const SynCard(),
+            verticalSpace(16),
+            const SummaryCard(),
+            verticalSpace(16),
             ListView.builder(
               itemBuilder: (context, index) {
                 final deliveries = ref.watch(deliveryControllerProvider);

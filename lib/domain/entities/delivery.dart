@@ -11,7 +11,7 @@ class Delivery {
   final String contact;
   final DeliveryStatus deliveryStatus;
   final bool isSynced;
-  final LatLng position;
+  final LatLong position;
 
   Delivery({
     required this.id,
@@ -35,7 +35,7 @@ class Delivery {
       deliveryStatus: DeliveryStatus.values.firstWhere(
         (e) => e.toString() == 'DeliveryStatus.${json['deliveryStatus']}',
       ),
-      position: LatLng(latitude: json['position']['latitude'], longitude: json['position']['longitude']),
+      position: LatLong(latitude: json['position']['latitude'], longitude: json['position']['longitude']),
     );
   }
 
@@ -60,7 +60,7 @@ class Delivery {
     String? contact,
     DeliveryStatus? deliveryStatus,
     bool? isSynced,
-    LatLng? position,
+    LatLong? position,
   }) {
     return Delivery(
       id: id ?? this.id,
@@ -75,18 +75,18 @@ class Delivery {
   }
 }
 
-class LatLng {
+class LatLong {
   final double latitude;
   final double longitude;
 
-  LatLng({required this.latitude, required this.longitude});
+  LatLong({required this.latitude, required this.longitude});
 
   Map<String, dynamic> toJson() {
     return {'latitude': latitude, 'longitude': longitude};
   }
 
-  LatLng fromJson(Map<String, dynamic> json) {
-    return LatLng(latitude: json['latitude'], longitude: json['longitude']);
+  LatLong fromJson(Map<String, dynamic> json) {
+    return LatLong(latitude: json['latitude'], longitude: json['longitude']);
   }
 }
 

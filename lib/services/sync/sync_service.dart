@@ -52,7 +52,7 @@ class SyncService extends _$SyncService {
 
     ref.watch(unsyncedCountProvider).whenData((value) {
       if (value > 0) {
-        state = AsyncData(SyncStatus.pending);
+        state = const AsyncData(SyncStatus.pending);
       }
     });
   }

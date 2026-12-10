@@ -1,5 +1,9 @@
+import 'dart:io';
 import 'package:geolocator/geolocator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../domain/entities/delivery.dart';
 
 part 'location_service.g.dart';
 
@@ -14,7 +18,7 @@ Future<Position> userLocation(Ref ref) async {
     throw Future.error('Location permissions are denied');
   }
 
-  final locationSettings = LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 100);
+  const locationSettings = LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 100);
 
   // When we reach here, permissions are granted and we can
   // continue accessing the position of the device.
@@ -65,4 +69,30 @@ Future<bool> checkLocationPermissions() async {
   }
 
   return true;
+}
+
+// Source - https://stackoverflow.com/a/76783286
+// Posted by Carl Smith
+// Retrieved 2026-12-10, License - CC BY-SA 4.0
+Future<void> launchMap(LatLong location) async {
+  String appleUrl =
+      'https://maps.apple.com/?saddr=&daddr=${location.latitude},${location.longitude}&directionsmode=driving';
+  String googleUrl = 'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
+
+  Uri appleUri = Uri.parse(appleUrl);
+  Uri googleUri = Uri.parse(googleUrl);
+
+  if (Platform.isIOS) {
+    if (await canLaunchUrl(appleUri)) {
+      await launchUrl(appleUri, mode: LaunchMode.externalApplication);
+    } else {
+      if (await canLaunchUrl(googleUri)) {
+        await launchUrl(googleUri, mode: LaunchMode.externalApplication);
+      }
+    }
+  } else {
+    if (await canLaunchUrl(googleUri)) {
+      await launchUrl(googleUri, mode: LaunchMode.externalApplication);
+    }
+  }
 }

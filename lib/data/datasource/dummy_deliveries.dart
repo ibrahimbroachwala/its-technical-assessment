@@ -8,7 +8,7 @@ List<Delivery> DELIVERIES = [
     address: '802, Najmi Building',
     contact: '9820485853',
     deliveryStatus: DeliveryStatus.pending,
-    position: LatLng(latitude: 19.2213937, longitude: 73.1123818),
+    position: LatLong(latitude: 19.2213937, longitude: 73.1123818),
     isSynced: true,
   ),
   Delivery(
@@ -18,7 +18,7 @@ List<Delivery> DELIVERIES = [
     address: '102, Najmi Building',
     contact: '9820485853',
     deliveryStatus: DeliveryStatus.pending,
-    position: LatLng(latitude: 19.2223937, longitude: 73.1113818),
+    position: LatLong(latitude: 19.2223937, longitude: 73.1113818),
     isSynced: true,
   ),
   Delivery(
@@ -28,7 +28,7 @@ List<Delivery> DELIVERIES = [
     address: '102, Husami Building',
     contact: '9820485853',
     deliveryStatus: DeliveryStatus.pending,
-    position: LatLng(latitude: 19.2223937, longitude: 73.1133818),
+    position: LatLong(latitude: 19.2223937, longitude: 73.1133818),
     isSynced: true,
   ),
   Delivery(
@@ -38,7 +38,7 @@ List<Delivery> DELIVERIES = [
     address: '1204, Husami Building',
     contact: '9820485853',
     deliveryStatus: DeliveryStatus.pending,
-    position: LatLng(latitude: 19.2253937, longitude: 73.1163818),
+    position: LatLong(latitude: 19.2253937, longitude: 73.1163818),
     isSynced: true,
   ),
   Delivery(
@@ -48,7 +48,7 @@ List<Delivery> DELIVERIES = [
     address: '302, Maimoon Building',
     contact: '9820485853',
     deliveryStatus: DeliveryStatus.pending,
-    position: LatLng(latitude: 19.2233937, longitude: 73.1193818),
+    position: LatLong(latitude: 19.2233937, longitude: 73.1193818),
     isSynced: true,
   ),
 ];
