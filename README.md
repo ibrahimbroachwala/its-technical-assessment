@@ -2,6 +2,8 @@
 
 <img src="assets/icons/icon.png" alt="App icon" width="120">
 
+<br>
+
 # Overview
 
 ## Architecture & State Management
@@ -193,7 +195,7 @@ dev_dependencies:
 
 ### ❌ Not Completed (With proposed solutions)
 #### Live location tracking 
-- A timer with applifecycle listners which upload user location at a fixed interval.
+- A timer with applifecycle listeners which upload user location at a fixed interval.
 - A better paid solution - https://pub.dev/packages/flutter_background_geolocation
 
 #### Build flavors
@@ -219,8 +221,15 @@ dev_dependencies:
 - Optimizing size and compression level based on storage and end-user viewport size is important.
 
 
-# Screenshots & video
+# Screenshots
 
+<img src="screenshots/IMG_6099.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6100.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6101.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6102.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6103.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6104.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6105.PNG" alt="App icon" width="200"><img src="screenshots/IMG_6106.PNG" alt="App icon" width="200">
+
+
+# Video Demo Link
+- Link to be added, waiting on ios tesflight review to complete
+
+<br>
 
 # Setup
 
@@ -253,13 +262,13 @@ Offline scenario
 
 ## Mobile App Links
 
-### Android
+### Android (latest v1.1.2)
 - Firebase App Distribution tester invite: https://appdistribution.firebase.dev/i/c311f5dd52fb0b6f
 - The release APK drive link: https://drive.google.com/file/d/11SE-tzn5tNge7WfceZVhccIBttAijfhy/view?usp=sharing
 
-### iOS
+### iOS (latest v1.1.2)
 - Firebase App Distribution tester invite: https://appdistribution.firebase.dev/i/a93ccaf5ce11d2e1
-- The release IPA drive link: `To be added`
+- The release IPA drive link: https://drive.google.com/file/d/1Rw5YQ34TMzRaCymKOBqXZwV9v_dDtRaw/view?usp=sharing
 
 # Conclusion
 
@@ -291,3 +300,4 @@ Looking forward.
 
 Wassalam,
 Ibrahim Broachwala
+(ITS 30414677)
