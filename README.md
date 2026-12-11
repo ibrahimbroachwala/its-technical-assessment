@@ -1,5 +1,7 @@
 # ITS Technical Assessment - Delivery Tracker
 
+<img src="assets/icons/icon.png" alt="App icon" width="120">
+
 # Overview
 
 ## Architecture & State Management
@@ -219,7 +221,18 @@ dev_dependencies:
 
 # Screenshots & video
 
+
 # Setup
+
+## Credentials
+
+### Staff
+- email: `staff@dt.com`
+- password: `staff53`
+
+### Admin
+- email: `admin@dt.com`
+- password: `admin53`
 
 ## Testing Guide
 1. Install the APK / IPA from `release_builds/` folder / tester invite links.
@@ -242,11 +255,11 @@ Offline scenario
 
 ### Android
 - Firebase App Distribution tester invite: https://appdistribution.firebase.dev/i/c311f5dd52fb0b6f
-- The release APK file has also been added to the repo `/release_builds/android_release.apk`.
+- The release APK drive link: https://drive.google.com/file/d/11SE-tzn5tNge7WfceZVhccIBttAijfhy/view?usp=sharing
 
 ### iOS
 - Firebase App Distribution tester invite: https://appdistribution.firebase.dev/i/a93ccaf5ce11d2e1
-- The release IPA file has also been added to the repo `/release_builds/ios_release.ipa`.
+- The release IPA drive link: `To be added`
 
 # Conclusion
 
