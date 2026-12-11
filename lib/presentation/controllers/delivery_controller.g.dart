@@ -9,6 +9,51 @@ part of 'delivery_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(DeliveryController)
+final deliveryControllerProvider = DeliveryControllerProvider._();
+
+final class DeliveryControllerProvider
+    extends $AsyncNotifierProvider<DeliveryController, List<Delivery>> {
+  DeliveryControllerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deliveryControllerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deliveryControllerHash();
+
+  @$internal
+  @override
+  DeliveryController create() => DeliveryController();
+}
+
+String _$deliveryControllerHash() =>
+    r'1b0b92c3006e981f54fc4550b521a6e28592b0ad';
+
+abstract class _$DeliveryController extends $AsyncNotifier<List<Delivery>> {
+  FutureOr<List<Delivery>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<Delivery>>, List<Delivery>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Delivery>>, List<Delivery>>,
+              AsyncValue<List<Delivery>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(filteredDeliveries)
 final filteredDeliveriesProvider = FilteredDeliveriesProvider._();
 
@@ -128,49 +173,4 @@ final class SortedDeliveriesByDistanceFamily extends $Family
 
   @override
   String toString() => r'sortedDeliveriesByDistanceProvider';
-}
-
-@ProviderFor(DeliveryController)
-final deliveryControllerProvider = DeliveryControllerProvider._();
-
-final class DeliveryControllerProvider
-    extends $AsyncNotifierProvider<DeliveryController, List<Delivery>> {
-  DeliveryControllerProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'deliveryControllerProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$deliveryControllerHash();
-
-  @$internal
-  @override
-  DeliveryController create() => DeliveryController();
-}
-
-String _$deliveryControllerHash() =>
-    r'39998949ce9df0dd7e6c99dd945d1f724eba425d';
-
-abstract class _$DeliveryController extends $AsyncNotifier<List<Delivery>> {
-  FutureOr<List<Delivery>> build();
-  @$mustCallSuper
-  @override
-  WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<List<Delivery>>, List<Delivery>>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<AsyncValue<List<Delivery>>, List<Delivery>>,
-              AsyncValue<List<Delivery>>,
-              Object?,
-              Object?
-            >;
-    return element.handleCreate(ref, build);
-  }
 }

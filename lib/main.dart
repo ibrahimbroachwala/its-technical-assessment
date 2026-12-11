@@ -1,19 +1,17 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_ce/hive.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 
 import 'data/repositories/local_repository.dart';
-import 'providers/shared_pref_provider.dart';
 import 'firebase_options.dart';
-import 'presentation/styles/app_colors.dart';
 import 'presentation/styles/app_theme.dart';
+import 'providers/shared_pref_provider.dart';
 import 'providers/theme_provider.dart';
 import 'router/app_router.dart';
 import 'services/logging_service/logger.dart';
@@ -37,7 +35,7 @@ void main() async {
       runApp(
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-          child: ToastificationWrapper(child: App()),
+          child: const ToastificationWrapper(child: App()),
         ),
       );
     },
@@ -48,6 +46,8 @@ void main() async {
 }
 
 class App extends ConsumerWidget {
+  const App({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);

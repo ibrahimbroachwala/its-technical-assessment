@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../../domain/entities/delivery.dart';
 import '../../../../utils/extensions.dart';
 import '../../../controllers/delivery_controller.dart';
@@ -22,7 +23,7 @@ Future<void> showDeliveryScanBottomSheet(BuildContext context, Delivery delivery
 }
 
 class DeliveryScanSheet extends ConsumerWidget {
-  const DeliveryScanSheet({super.key, required this.delivery});
+  const DeliveryScanSheet({required this.delivery, super.key});
 
   final Delivery delivery;
 
@@ -104,7 +105,7 @@ class DeliveryScanSheet extends ConsumerWidget {
                           ..pop();
                       });
                     },
-                    icon: Icon(Icons.clear, color: AppColors.primaryColor),
+                    icon: const Icon(Icons.clear, color: AppColors.primaryColor),
                     label: 'Failed to Deliver',
                   ),
                 ),

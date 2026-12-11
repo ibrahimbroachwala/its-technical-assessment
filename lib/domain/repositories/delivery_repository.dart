@@ -1,4 +1,4 @@
-import 'package:delivery_tracker/domain/entities/delivery.dart';
+import '../entities/delivery.dart';
 
 abstract interface class DeliveryRepository {
   Future<void> updateDelivery(Delivery delivery);

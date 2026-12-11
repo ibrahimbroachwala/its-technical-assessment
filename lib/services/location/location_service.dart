@@ -90,9 +90,9 @@ Future<bool> checkLocationPermissions() async {
 
 //Only google maps for now
 Future<void> launchMap(LatLong location) async {
-  String googleUrl = 'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
+  final googleUrl = 'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
 
-  Uri googleUri = Uri.parse(googleUrl);
+  final googleUri = Uri.parse(googleUrl);
 
   if (await canLaunchUrl(googleUri)) {
     await launchUrl(googleUri, mode: LaunchMode.externalApplication);

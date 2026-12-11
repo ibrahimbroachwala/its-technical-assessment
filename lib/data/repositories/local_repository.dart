@@ -1,7 +1,8 @@
 import 'dart:convert';
 
-import 'package:delivery_tracker/domain/entities/delivery.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+
+import '../../domain/entities/delivery.dart';
 import '../../domain/repositories/delivery_repository.dart';
 import '../../services/logging_service/logger.dart';
 

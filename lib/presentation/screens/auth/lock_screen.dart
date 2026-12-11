@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +34,10 @@ class _LockScreenState extends ConsumerState<LockScreen> {
 
     ref.listen(biometricUtilProvider, (prev, next) {
       if (next.value == BiometricState.unlocked) {
-        context.goNamed(RouteNames.home);
+        if (FirebaseAuth.instance.currentUser?.email == 'admin@dt.com')
+          context.goNamed(RouteNames.admin);
+        else
+          context.goNamed(RouteNames.home);
       }
     });
 
@@ -55,11 +59,11 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                     biometricRef.authenticate();
                   },
                   label: 'Unlock',
-                  backgroundColor: AppColors.secondaryColor,
-                  labelColor: AppColors.textColor,
-                  icon: const Icon(Icons.fingerprint, color: AppColors.accentColor),
+                  backgroundColor: AppColors.accentColor,
+                  labelColor: AppColors.white,
+                  icon: const Icon(Icons.fingerprint, color: AppColors.white),
                 ),
-                verticalSpace(8),
+                verticalSpace(16),
                 AppButton(
                   onPressed: () async {
                     await ref.read(authRepositoryProvider).logout();

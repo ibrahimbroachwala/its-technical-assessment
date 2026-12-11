@@ -1,8 +1,7 @@
-import 'package:delivery_tracker/data/datasource/firestore_api.dart';
-import 'package:delivery_tracker/domain/entities/delivery.dart';
-import 'package:delivery_tracker/domain/repositories/delivery_repository.dart';
-
+import '../../domain/entities/delivery.dart';
+import '../../domain/repositories/delivery_repository.dart';
 import '../../services/logging_service/logger.dart';
+import '../datasource/firestore_api.dart';
 
 class RemoteDeliveryRepository implements DeliveryRepository {
   RemoteDeliveryRepository(this._firestoreapi);

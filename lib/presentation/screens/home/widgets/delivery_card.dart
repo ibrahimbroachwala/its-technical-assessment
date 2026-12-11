@@ -14,9 +14,10 @@ import '../../../styles/app_text.dart';
 import 'delivery_details.dart';
 
 class DeliveryCard extends ConsumerWidget {
-  const DeliveryCard({required this.delivery, super.key});
+  const DeliveryCard({required this.delivery, this.isAdminCard = false, super.key});
 
   final Delivery delivery;
+  final bool isAdminCard;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,66 +26,64 @@ class DeliveryCard extends ConsumerWidget {
       onTap: () {
         showDeliveryDetailsBottomSheet(context, delivery);
       },
-      child: SizedBox(
-        height: 208,
-        child: Card(
-          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CircleAvatar(child: Text(delivery.name.substring(0, 1))),
-                    horizontalSpace(8),
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(delivery.name, style: AppTextStyles.p2),
+      child: Card(
+        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(child: Text(delivery.name.substring(0, 1))),
+                  horizontalSpace(8),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(delivery.name, style: AppTextStyles.p2),
 
-                          Text('ITS ${delivery.hofIts}', style: AppTextStyles.p5),
-                        ],
-                      ),
+                        Text('ITS ${delivery.hofIts}', style: AppTextStyles.p5),
+                      ],
                     ),
-                    AppChip(
-                      label: delivery.deliveryStatus.name.toUpperCase(),
-                      backgroundColor: delivery.deliveryStatus.color,
-                    ),
-                  ],
-                ),
-                verticalSpace(8),
-                Text('📍 ${delivery.address}', style: AppTextStyles.p4),
-                Consumer(
-                  builder: (context, ref, _) {
-                    final userLocation = ref.watch(userLocationProvider);
-                    final userLatLong = LatLong(
-                      latitude: userLocation.value?.latitude ?? 0,
-                      longitude: userLocation.value?.longitude ?? 0,
-                    );
-                    final deliveryLatLong = LatLong(
-                      latitude: delivery.position.latitude,
-                      longitude: delivery.position.longitude,
-                    );
-
-                    final showDistance = userLocation.value != null;
-                    final distance = distanceBetween(userLatLong, deliveryLatLong);
-
-                    return Text(
-                      !showDistance ? '➤ Fetching location...' : ' ➤ ${(distance / 1000).toStringAsFixed(2)}km away',
-                      style: AppTextStyles.p4,
-                    );
-                  },
-                ),
-
-                if (delivery.lastDeliveryAttempt?.failureReason != null) ...[
-                  Text('📄 ${delivery.lastDeliveryAttempt?.failureReason}', style: AppTextStyles.p4.bold),
-                  verticalSpace(8),
+                  ),
+                  AppChip(
+                    label: delivery.deliveryStatus.name.toUpperCase(),
+                    backgroundColor: delivery.deliveryStatus.color,
+                  ),
                 ],
-                Spacer(),
+              ),
+              verticalSpace(8),
+              Text('📍 ${delivery.address}', style: AppTextStyles.p4),
+              Consumer(
+                builder: (context, ref, _) {
+                  final userLocation = ref.watch(userLocationProvider);
+                  final userLatLong = LatLong(
+                    latitude: userLocation.value?.latitude ?? 0,
+                    longitude: userLocation.value?.longitude ?? 0,
+                  );
+                  final deliveryLatLong = LatLong(
+                    latitude: delivery.position.latitude,
+                    longitude: delivery.position.longitude,
+                  );
+
+                  final showDistance = userLocation.value != null;
+                  final distance = distanceBetween(userLatLong, deliveryLatLong);
+
+                  return Text(
+                    !showDistance ? '➤ Fetching location...' : ' ➤ ${(distance / 1000).toStringAsFixed(2)}km away',
+                    style: AppTextStyles.p4,
+                  );
+                },
+              ),
+              if (delivery.lastDeliveryAttempt?.failureReason != null) ...[
+                Text('📄 ${delivery.lastDeliveryAttempt?.failureReason}', style: AppTextStyles.p4.bold),
+                verticalSpace(8),
+              ],
+              verticalSpace(16),
+              if (!isAdminCard)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -110,8 +109,7 @@ class DeliveryCard extends ConsumerWidget {
                     ),
                   ],
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),

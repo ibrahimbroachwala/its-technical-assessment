@@ -18,7 +18,7 @@ class SyncService extends _$SyncService {
   Future<void> syncData() async {
     if (state.isLoading) return;
     if (!(ref.watch(isOnlineProvider).value ?? false)) {
-      state = AsyncData(SyncStatus.pending);
+      state = const AsyncData(SyncStatus.pending);
       return;
     }
 
@@ -41,7 +41,7 @@ class SyncService extends _$SyncService {
           logDebug('udpated local ${delivery.hofIts}');
         }
       }
-      state = AsyncData(SyncStatus.synced);
+      state = const AsyncData(SyncStatus.synced);
     } catch (e, s) {
       state = AsyncError(e, s);
     }

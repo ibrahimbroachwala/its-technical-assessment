@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +71,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             bottom: 0,
             child: SizedBox(
               width: MediaQuery.sizeOf(context).width,
-              height: 208,
+              height: 216,
               child: PageView.builder(
                 controller: pageController,
                 allowImplicitScrolling: true,

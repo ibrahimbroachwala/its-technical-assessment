@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../utils/extensions.dart';
 import '../../../styles/app_buttons.dart';
 import '../../../styles/app_colors.dart';
-import '../../search_controller.dart';
+import '../../../controllers/search_controller.dart';
 import 'filter_options_sheet.dart';
 
 class SearchAndFilterBar extends ConsumerStatefulWidget {

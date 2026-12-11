@@ -19,12 +19,9 @@ class FirestoreAPI {
 
       final doc = await transaction.get(docRef);
 
-      final oldDeliveryDoc = Delivery.fromMap(doc.data() as Map<String, dynamic>);
+      final oldDeliveryDoc = Delivery.fromMap(doc.data() ?? {});
       final newDeliveryDoc = Delivery.fromMap(data);
 
-      logDebug(
-        'oldDeliveryDoc.lastDeliveryAttempt?.createdAt ${oldDeliveryDoc.lastDeliveryAttempt?.createdAt} ---- newDeliveryDoc.lastDeliveryAttempt?.createdAt ${newDeliveryDoc.lastDeliveryAttempt?.createdAt}',
-      );
       final result = oldDeliveryDoc.lastDeliveryAttempt?.createdAt.compareTo(
         newDeliveryDoc.lastDeliveryAttempt?.createdAt ?? DateTime.now(),
       );
@@ -35,7 +32,7 @@ class FirestoreAPI {
         //return without saving since the old doc was saved after the new doc
         return;
       }
-      logDebug('Updating ${deliveryId} with status ${newDeliveryDoc.deliveryStatus}');
+      logDebug('Updating $deliveryId with status ${newDeliveryDoc.deliveryStatus}');
       transaction.set(docRef, data, SetOptions(merge: true));
     });
   }

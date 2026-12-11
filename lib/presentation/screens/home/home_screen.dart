@@ -2,53 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../data/datasource/dummy_deliveries.dart';
 import '../../../domain/entities/delivery.dart';
-import '../../../providers/delivery_providers.dart';
 import '../../../providers/theme_provider.dart';
 import '../../../router/route_names.dart';
 import '../../../services/location/location_service.dart';
-import '../../../services/logging_service/logger.dart';
-import '../../../services/notification/notification_service.dart';
 import '../../../utils/extensions.dart';
 import '../../controllers/delivery_controller.dart';
 import '../../controllers/login_controller.dart';
 import '../../styles/app_buttons.dart';
 import '../../styles/app_colors.dart';
 import '../../styles/app_text.dart';
-import '../search_controller.dart';
+import '../../controllers/search_controller.dart';
 import 'widgets/delivery_card.dart';
 import 'widgets/search_and_filter_bar.dart';
 import 'widgets/summary_card.dart';
 import 'widgets/sync_card.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key});
-
+class HomeScreen extends ConsumerWidget {
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(fCMNotificationProvider.notifier).requestPermission();
-
-      // Push seed data to local & remote storage
-      try {
-        // ref.read(remoteDeliveryRepositoryProvider).pushDeliveries(DELIVERIES);
-        // ref.read(localDeliveryRepositoryProvider).pushDeliveries(DELIVERIES);
-      } catch (e) {
-        logDebug(e.toString());
-      }
-    });
-
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(themeProvider);
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -75,7 +47,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   children: [
                     Icon(ref.watch(themeProvider).isDark ? Icons.light_mode : Icons.dark_mode),
                     horizontalSpace(8),
-                    Text("Toggle Theme", style: AppTextStyles.p4),
+                    Text('Toggle Theme', style: AppTextStyles.p4),
                   ],
                 ),
               ),
@@ -89,12 +61,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   children: [
                     const Icon(Icons.logout_rounded),
                     horizontalSpace(8),
-                    Text("Logout", style: AppTextStyles.p4),
+                    Text('Logout', style: AppTextStyles.p4),
                   ],
                 ),
               ),
             ],
-            offset: const Offset(0, 100),
+            offset: const Offset(0, 48),
             elevation: 2,
           ),
         ],
@@ -143,7 +115,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     width: 120,
                     child: AppButton(
                       onPressed: () {
-                        ref.read(deliveryControllerProvider.notifier).downloadDeliveriesFromRemote();
+                        ref.watch(deliveryControllerProvider.notifier).downloadDeliveriesFromRemote();
                         ref.invalidate(userLocationProvider);
                       },
                       icon: const Icon(Icons.refresh_rounded, color: AppColors.textColor),

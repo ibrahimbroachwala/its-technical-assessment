@@ -33,7 +33,7 @@ final class SyncServiceProvider
   SyncService create() => SyncService();
 }
 
-String _$syncServiceHash() => r'dde7b53a10840b91f8bdde53f2419710bb78d7e5';
+String _$syncServiceHash() => r'a048e04d2b1fab74f85700ba19db3747c81cafc1';
 
 abstract class _$SyncService extends $AsyncNotifier<SyncStatus> {
   FutureOr<SyncStatus> build();

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:toastification/toastification.dart';
 
 import 'app_text.dart';
 
 class AppToast {
-  static void showSuccessToast({BuildContext? context, required String title, String? description}) {
+  static void showSuccessToast({required String title, BuildContext? context, String? description}) {
     Toastification().show(
       title: Text(title, style: AppTextStyles.p4),
       description: Text(description ?? '', style: AppTextStyles.p6),
@@ -17,7 +16,7 @@ class AppToast {
     );
   }
 
-  static void showErrorToast({BuildContext? context, required String title, String? description}) {
+  static void showErrorToast({required String title, BuildContext? context, String? description}) {
     Toastification().show(
       title: Text(title, style: AppTextStyles.p4),
       description: Text(description ?? '', style: AppTextStyles.p6),

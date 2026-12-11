@@ -1,13 +1,13 @@
-import 'package:delivery_tracker/presentation/styles/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../utils/extensions.dart';
+import 'app_colors.dart';
 import 'app_text.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
-    super.key,
     required this.onPressed,
+    super.key,
     this.label = 'App Button',
     this.backgroundColor,
     this.labelColor,
@@ -42,7 +42,7 @@ class AppButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: .center,
               children: [
-                if (icon != null) ...[icon!, horizontalSpace(4)],
+                if (icon != null) ...[icon!, horizontalSpace(2)],
                 Text(label, style: AppTextStyles.p2.bold.colored(labelColor ?? AppColors.white)),
               ],
             ),

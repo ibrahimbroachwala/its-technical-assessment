@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+
 import '../../controllers/delivery_controller.dart';
 import '../../styles/app_text.dart';
 import '../../styles/app_toast.dart';
@@ -31,7 +32,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
   }
 
   Future<void> _handleBarcode(BarcodeCapture capture) async {
-    controller?.pause();
+    unawaited(controller?.pause());
     final itsId = capture.barcodes.first.rawValue;
 
     final deliveries = ref.watch(deliveryControllerProvider).value;
@@ -39,7 +40,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
 
     if (scannedDelivery != null) {
       await showDeliveryScanBottomSheet(context, scannedDelivery);
-      controller?.start();
+      await controller?.start();
     } else {
       AppToast.showErrorToast(context: context, title: 'Invalid Scan');
 

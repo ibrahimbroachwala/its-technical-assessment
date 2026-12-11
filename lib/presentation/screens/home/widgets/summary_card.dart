@@ -5,7 +5,6 @@ import '../../../../domain/entities/delivery.dart';
 import '../../../../providers/theme_provider.dart';
 import '../../../../utils/extensions.dart';
 import '../../../controllers/delivery_controller.dart';
-import '../../../styles/app_colors.dart';
 import '../../../styles/app_text.dart';
 
 class SummaryCard extends ConsumerWidget {
@@ -28,7 +27,7 @@ class SummaryCard extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
 
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: .start,
           mainAxisSize: MainAxisSize.min,

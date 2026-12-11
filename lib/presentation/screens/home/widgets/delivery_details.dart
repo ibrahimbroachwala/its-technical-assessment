@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +9,6 @@ import '../../../../domain/entities/delivery.dart';
 import '../../../../router/route_names.dart';
 import '../../../../services/location/location_service.dart';
 import '../../../../utils/extensions.dart';
-
 import '../../../styles/app_buttons.dart';
 import '../../../styles/app_chip.dart';
 import '../../../styles/app_colors.dart';
@@ -25,7 +23,7 @@ Future<void> showDeliveryDetailsBottomSheet(BuildContext context, Delivery deliv
     useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (BuildContext context) => Container(
+    builder: (context) => SizedBox(
       height: MediaQuery.of(context).size.height * 0.65,
       child: DeliveryDetailsSheet(delivery: delivery),
     ),
@@ -33,7 +31,7 @@ Future<void> showDeliveryDetailsBottomSheet(BuildContext context, Delivery deliv
 }
 
 class DeliveryDetailsSheet extends ConsumerWidget {
-  const DeliveryDetailsSheet({super.key, required this.delivery});
+  const DeliveryDetailsSheet({required this.delivery, super.key});
 
   final Delivery delivery;
 

@@ -23,7 +23,7 @@ class SynCard extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16),
 
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.all(12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: .start,
