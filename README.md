@@ -151,6 +151,7 @@ dev_dependencies:
 
 ### ✅ Geofencing: allow a delivery to be marked only within a set distance (e.g. 100 metres) of the household
 - Checked on the client side whether the user's current location is within 100 metres of the household location. An error is shown when marking the delivery otherwise.
+- Currently `GEOFENCING_ENABLED = false` is set in `AppConstants` for attempting all deliveries.
 
 ### ✅ Sorting stops by nearest distance, calculated on the device (paid routing APIs must not be used)
 - Used geolocator to sort the delivery list by the distance between each household and the user's current location.
