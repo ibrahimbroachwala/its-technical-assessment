@@ -9,29 +9,71 @@ part of 'delivery_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(deliveriesSortedByDistance)
-final deliveriesSortedByDistanceProvider = DeliveriesSortedByDistanceFamily._();
+@ProviderFor(filteredDeliveries)
+final filteredDeliveriesProvider = FilteredDeliveriesProvider._();
 
-final class DeliveriesSortedByDistanceProvider
+final class FilteredDeliveriesProvider
     extends $FunctionalProvider<List<Delivery>, List<Delivery>, List<Delivery>>
     with $Provider<List<Delivery>> {
-  DeliveriesSortedByDistanceProvider._({
-    required DeliveriesSortedByDistanceFamily super.from,
+  FilteredDeliveriesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'filteredDeliveriesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$filteredDeliveriesHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<Delivery>> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  List<Delivery> create(Ref ref) {
+    return filteredDeliveries(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<Delivery> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<Delivery>>(value),
+    );
+  }
+}
+
+String _$filteredDeliveriesHash() =>
+    r'52f284968a851e25e2593b39025beda5b43ab5f9';
+
+@ProviderFor(sortedDeliveriesByDistance)
+final sortedDeliveriesByDistanceProvider = SortedDeliveriesByDistanceFamily._();
+
+final class SortedDeliveriesByDistanceProvider
+    extends $FunctionalProvider<List<Delivery>, List<Delivery>, List<Delivery>>
+    with $Provider<List<Delivery>> {
+  SortedDeliveriesByDistanceProvider._({
+    required SortedDeliveriesByDistanceFamily super.from,
     required LatLong? super.argument,
   }) : super(
          retry: null,
-         name: r'deliveriesSortedByDistanceProvider',
+         name: r'sortedDeliveriesByDistanceProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$deliveriesSortedByDistanceHash();
+  String debugGetCreateSourceHash() => _$sortedDeliveriesByDistanceHash();
 
   @override
   String toString() {
-    return r'deliveriesSortedByDistanceProvider'
+    return r'sortedDeliveriesByDistanceProvider'
         ''
         '($argument)';
   }
@@ -44,7 +86,7 @@ final class DeliveriesSortedByDistanceProvider
   @override
   List<Delivery> create(Ref ref) {
     final argument = this.argument as LatLong?;
-    return deliveriesSortedByDistance(ref, argument);
+    return sortedDeliveriesByDistance(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -57,7 +99,7 @@ final class DeliveriesSortedByDistanceProvider
 
   @override
   bool operator ==(Object other) {
-    return other is DeliveriesSortedByDistanceProvider &&
+    return other is SortedDeliveriesByDistanceProvider &&
         other.argument == argument;
   }
 
@@ -67,25 +109,25 @@ final class DeliveriesSortedByDistanceProvider
   }
 }
 
-String _$deliveriesSortedByDistanceHash() =>
-    r'ac864930afd4d15aeba4a7ae9e6ec6fd9a954d07';
+String _$sortedDeliveriesByDistanceHash() =>
+    r'adafd8deec5eb7a5d29b7be2f9c76c55c92e9aef';
 
-final class DeliveriesSortedByDistanceFamily extends $Family
+final class SortedDeliveriesByDistanceFamily extends $Family
     with $FunctionalFamilyOverride<List<Delivery>, LatLong?> {
-  DeliveriesSortedByDistanceFamily._()
+  SortedDeliveriesByDistanceFamily._()
     : super(
         retry: null,
-        name: r'deliveriesSortedByDistanceProvider',
+        name: r'sortedDeliveriesByDistanceProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  DeliveriesSortedByDistanceProvider call(LatLong? userLocation) =>
-      DeliveriesSortedByDistanceProvider._(argument: userLocation, from: this);
+  SortedDeliveriesByDistanceProvider call(LatLong? userLocation) =>
+      SortedDeliveriesByDistanceProvider._(argument: userLocation, from: this);
 
   @override
-  String toString() => r'deliveriesSortedByDistanceProvider';
+  String toString() => r'sortedDeliveriesByDistanceProvider';
 }
 
 @ProviderFor(DeliveryController)
@@ -113,7 +155,7 @@ final class DeliveryControllerProvider
 }
 
 String _$deliveryControllerHash() =>
-    r'e85555b984738173921d246482216d401863cdf8';
+    r'39998949ce9df0dd7e6c99dd945d1f724eba425d';
 
 abstract class _$DeliveryController extends $AsyncNotifier<List<Delivery>> {
   FutureOr<List<Delivery>> build();

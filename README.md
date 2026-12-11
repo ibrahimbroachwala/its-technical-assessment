@@ -1,19 +1,111 @@
-## Initial thoughts &  decisions
 
-- Firebase Auth (manages token automatically) - username password only 
-- Delivery list (Stored as a simple JSON in shared prefs) and backed up to Firestore when online.
-- flutter_map for MapView (Need to figure out how it works and differs from google maps SDK) and geolocator for getitng users latlng 
-- Focus on foreground lcoation only for now (Background if time permits)
-- only mobile_scanner needed for now, no camera picker needed
-- Genreate and save 20 Qr codes in codebase with (ITS number as data)
-- All delivered and faield deliveries are saved to shared prefs - Work manager for bg sync if time permits
-- Android release keystore and signing
-- iOS testflight upload 
 
+# Overview
+
+## Architecture & State Management
+- Clean Architecture with data, domain and preseentation layers (No usecade layer to reduce complexity)
+- Riverpod for reactive componeents and dependency injection.
+- Hive for offline local storage
+- Firebase for remote backup storage
+
+## Folder Structure
+```
+└── lib/
+    ├── firebase_options.dart
+    ├── main.dart
+    ├── providers/
+    │   ├── delivery_providers.dart
+    │   ├── auth_providers.dart
+    │   ├── auth_providers.g.dart
+    │   ├── delivery_providers.g.dart
+    │   ├── shared_pref_provider.dart
+    │   ├── theme_provider.dart
+    │   ├── theme_provider.g.dart
+    │   └── shared_pref_provider.g.dart
+    ├── utils/
+    │   ├── extensions.dart
+    │   └── constants.dart
+    ├── router/
+    │   ├── app_router.g.dart
+    │   ├── app_router.dart
+    │   └── route_names.dart
+    ├── data/
+    │   ├── datasource/
+    │   │   ├── dummy_deliveries.dart
+    │   │   └── firestore_api.dart
+    │   └── repositories/
+    │       ├── local_repository.dart
+    │       ├── auth_repository.dart
+    │       └── remote_repository.dart
+    ├── domain/
+    │   ├── repositories/
+    │   │   ├── delivery_repository.dart
+    │   │   └── auth_repository.dart
+    │   └── entities/
+    │       ├── sync_status.dart
+    │       ├── delivery_attempt.dart
+    │       ├── delivery.dart
+    │       └── collections.dart
+    ├── presentation/
+    │   ├── screens/
+    │   │   ├── search_controller.dart
+    │   │   ├── search_controller.g.dart
+    │   │   ├── home/
+    │   │   │   ├── home_screen.dart
+    │   │   │   └── widgets/
+    │   │   │       ├── delivery_card.dart
+    │   │   │       ├── search_and_filter_bar.dart
+    │   │   │       ├── summary_card.dart
+    │   │   │       ├── filter_options_sheet.dart
+    │   │   │       ├── sync_card.dart
+    │   │   │       └── delivery_details.dart
+    │   │   ├── qr_scanner/
+    │   │   │   ├── qr_scanner_screen.dart
+    │   │   │   └── widgets/
+    │   │   │       ├── delivery_scan_sheet.dart
+    │   │   │       └── failure_reason_sheet.dart
+    │   │   ├── auth/
+    │   │   │   ├── login_screen.dart
+    │   │   │   └── lock_screen.dart
+    │   │   └── map/
+    │   │       └── map_screen.dart
+    │   ├── styles/
+    │   │   ├── app_buttons.dart
+    │   │   ├── app_chip.dart
+    │   │   ├── app_toast.dart
+    │   │   ├── app_theme.dart
+    │   │   ├── app_colors.dart
+    │   │   └── app_text.dart
+    │   └── controllers/
+    │       ├── delivery_controller.dart
+    │       ├── login_controller.dart
+    │       ├── login_controller.g.dart
+    │       └── delivery_controller.g.dart
+    └── services/
+        ├── connectivity/
+        │   ├── connectivity_service.g.dart
+        │   └── connectivity_service.dart
+        ├── notification/
+        │   ├── notification_service.g.dart
+        │   └── notification_service.dart
+        ├── location/
+        │   ├── location_service.dart
+        │   └── location_service.g.dart
+        ├── biometric/
+        │   ├── biometric_service.dart
+        │   └── biometric_service.g.dart
+        ├── sync/
+        │   ├── sync_service.g.dart
+        │   └── sync_service.dart
+        └── logging_service/
+            └── logger.dart
+```
+Folde structure gneerated using https://utilitycove.com/tools/folder-structure-generator
 
 ## Assumptions
 
-- Single Day Deliveries only (No date component, only time)
+- Single Day Deliveries only by multiple staff members (staff1 and staff2)
+- Proof of Delivery includes location co-ordinates and timestamp only.
 
 
 ## Screens and Ui decisions
@@ -35,10 +127,4 @@
     - Show markers for all delivery latlongs
 
 
-## Architecture decisions
 
-- Clean Architecture with data (repositories, firestore), domain (entities, providers) and presentation (Controllers, widgets)
-- riverpod for DI and data providers
-- Firebase for auth and Firestore (Online sync)
-- No Feature first modules (Since scope is small) 
-- services to handle offline sync and other Optional features if time permits.

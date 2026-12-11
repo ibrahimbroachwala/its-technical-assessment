@@ -96,7 +96,7 @@ final class LocalDeliveryRepositoryProvider
 }
 
 String _$localDeliveryRepositoryHash() =>
-    r'9a0cf1d41fc6070a6f1e7c2e9a5a7a9d0e038c97';
+    r'35054f4871583dfa3d0fd64138314a53e781c308';
 
 @ProviderFor(remoteDeliveryRepository)
 final remoteDeliveryRepositoryProvider = RemoteDeliveryRepositoryProvider._();

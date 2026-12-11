@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:toastification/toastification.dart';
 
@@ -11,6 +12,8 @@ class AppToast {
       type: ToastificationType.success,
       closeOnClick: true,
       autoCloseDuration: const Duration(seconds: 3),
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: Colors.black.withAlpha(164)),
     );
   }
 
@@ -21,6 +24,8 @@ class AppToast {
       type: ToastificationType.error,
       closeOnClick: true,
       autoCloseDuration: const Duration(seconds: 3),
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: Colors.black.withAlpha(164)),
     );
   }
 }

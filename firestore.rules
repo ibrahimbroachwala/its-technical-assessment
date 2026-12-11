@@ -10,5 +10,9 @@ service cloud.firestore {
     match /delivery/{deliveryId} {
       allow read, write: if isSignedIn();
     }
+
+    match /user/{uid} {
+      allow read, write: if isSignedIn();
+    }
   }
 }

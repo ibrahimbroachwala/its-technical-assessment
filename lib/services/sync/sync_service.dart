@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/entities/sync_status.dart';
-import '../../domain/providers/delivery_providers.dart';
+import '../../providers/delivery_providers.dart';
 import '../connectivity/connectivity_service.dart';
 import '../logging_service/logger.dart';
 

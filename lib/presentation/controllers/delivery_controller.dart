@@ -4,32 +4,65 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/delivery.dart';
 import '../../domain/entities/delivery_attempt.dart';
-import '../../domain/providers/delivery_providers.dart';
+import '../../providers/delivery_providers.dart';
 import '../../services/location/location_service.dart';
 import '../../services/logging_service/logger.dart';
 import '../../services/sync/sync_service.dart';
 import '../../utils/constants.dart';
+import '../screens/search_controller.dart';
 import '../styles/app_toast.dart';
 
 part 'delivery_controller.g.dart';
 
 @riverpod
-List<Delivery> deliveriesSortedByDistance(Ref ref, LatLong? userLocation) {
+List<Delivery> filteredDeliveries(Ref ref) {
+  final userLocation = ref.watch(userLocationProvider).value;
+  final deliveries = ref.watch(sortedDeliveriesByDistanceProvider(userLocation));
+  final searchQuery = ref.watch(searchControllerProvider);
+  final deliveryStatus = ref.watch(filterControllerProvider);
+
+  if (searchQuery.isEmpty && deliveryStatus == null) {
+    return deliveries;
+  }
+
+  var result = deliveries;
+
+  if (deliveryStatus != null) {
+    result = result.where((d) => d.deliveryStatus == deliveryStatus).toList();
+  }
+
+  if (searchQuery.isNotEmpty) {
+    result = result
+        .where(
+          (delivery) =>
+              delivery.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
+              delivery.address.toLowerCase().contains(searchQuery.toLowerCase()) ||
+              delivery.hofIts.contains(searchQuery.toLowerCase()),
+        )
+        .toList();
+  }
+
+  return result;
+}
+
+@riverpod
+List<Delivery> sortedDeliveriesByDistance(Ref ref, LatLong? userLocation) {
   final deliveries = ref.watch(deliveryControllerProvider);
+
   if (userLocation == null) {
     return deliveries.value ?? [];
   }
 
-  final sortedList = deliveries.value;
-  sortedList?.sort((a, b) {
-    final userLatLong = LatLong(latitude: userLocation.latitude, longitude: userLocation.longitude);
-    final deliveryALatLong = LatLong(latitude: a.position.latitude, longitude: a.position.longitude);
-    final deliveryBLatLong = LatLong(latitude: b.position.latitude, longitude: b.position.longitude);
+  final userLatLong = LatLong(latitude: userLocation.latitude, longitude: userLocation.longitude);
+  final sortedList = [...?deliveries.value]
+    ..sort((a, b) {
+      final deliveryALatLong = LatLong(latitude: a.position.latitude, longitude: a.position.longitude);
+      final deliveryBLatLong = LatLong(latitude: b.position.latitude, longitude: b.position.longitude);
 
-    return distanceBetween(userLatLong, deliveryALatLong).compareTo(distanceBetween(userLatLong, deliveryBLatLong));
-  });
+      return distanceBetween(userLatLong, deliveryALatLong).compareTo(distanceBetween(userLatLong, deliveryBLatLong));
+    });
 
-  return sortedList ?? [];
+  return sortedList;
 }
 
 @Riverpod(keepAlive: true)
@@ -44,7 +77,7 @@ class DeliveryController extends _$DeliveryController {
     state = await AsyncValue.guard(() => ref.watch(localDeliveryRepositoryProvider).getDeliveries());
   }
 
-  Future<void> reSyncDeliveriesWithRemote() async {
+  Future<void> downloadDeliveriesFromRemote() async {
     try {
       final remoteRef = ref.read(remoteDeliveryRepositoryProvider);
       final localRef = ref.read(localDeliveryRepositoryProvider);

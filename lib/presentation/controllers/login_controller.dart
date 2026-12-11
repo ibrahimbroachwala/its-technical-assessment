@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../domain/providers/auth_providers.dart';
+import '../../providers/auth_providers.dart';
+import '../../services/biometric/biometric_service.dart';
 
 part 'login_controller.g.dart';
 

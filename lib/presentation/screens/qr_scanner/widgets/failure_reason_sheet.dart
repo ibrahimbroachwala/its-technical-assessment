@@ -11,7 +11,6 @@ import '../../../styles/app_text.dart';
 Future<void> showFailureReasonSelectBottomSheet(BuildContext context, Function(String) onReasonConfirm) async {
   await showModalBottomSheet(
     context: context,
-    backgroundColor: AppColors.white,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
     useRootNavigator: true,
     showDragHandle: true,
@@ -74,7 +73,8 @@ class _DeliveryFailureReasonsSheetState extends State<DeliveryFailureReasonsShee
                         ..pop()
                         ..pop();
                     },
-                    label: '⟳ Re-Attempt',
+                    icon: const Icon(Icons.refresh_outlined, color: AppColors.primaryColor),
+                    label: 'Re-Attempt',
                   ),
                 ),
                 horizontalSpace(8),
@@ -83,7 +83,8 @@ class _DeliveryFailureReasonsSheetState extends State<DeliveryFailureReasonsShee
                     onPressed: () {
                       widget.onReasonConfirm.call(_selectedReaason!);
                     },
-                    label: '❌ Mark Failed',
+                    icon: const Icon(Icons.clear_rounded),
+                    label: 'Mark Failed',
                   ),
                 ),
               ],

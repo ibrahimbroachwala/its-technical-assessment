@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/entities/delivery.dart';
+import '../../../../providers/theme_provider.dart';
 import '../../../../utils/extensions.dart';
 import '../../../controllers/delivery_controller.dart';
 import '../../../styles/app_colors.dart';
@@ -12,6 +13,8 @@ class SummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(themeProvider);
+
     var assigned = 0;
     var delivered = 0;
     var failed = 0;
@@ -21,9 +24,9 @@ class SummaryCard extends ConsumerWidget {
       failed = value.where((element) => element.deliveryStatus == DeliveryStatus.failed).length;
     });
 
-    return Container(
+    return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: AppColors.white),
+
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -39,14 +42,14 @@ class SummaryCard extends ConsumerWidget {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundColor,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.black12),
+                    child: SizedBox(
+                      height: 64,
                       child: Column(
+                        mainAxisAlignment: .center,
                         children: [
-                          Text('$assigned', style: AppTextStyles.h2),
+                          Text('$assigned', style: AppTextStyles.h1),
+                          verticalSpace(4),
                           Text('Assigned', style: AppTextStyles.label),
                         ],
                       ),
@@ -57,14 +60,14 @@ class SummaryCard extends ConsumerWidget {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundColor,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.black12),
+                    child: SizedBox(
+                      height: 64,
                       child: Column(
+                        mainAxisAlignment: .center,
                         children: [
-                          Text('$delivered', style: AppTextStyles.h2),
+                          Text('$delivered', style: AppTextStyles.h1),
+                          verticalSpace(4),
                           Text('Delivered', style: AppTextStyles.label),
                         ],
                       ),
@@ -75,14 +78,14 @@ class SummaryCard extends ConsumerWidget {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundColor,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.black12),
+                    child: SizedBox(
+                      height: 64,
                       child: Column(
+                        mainAxisAlignment: .center,
                         children: [
-                          Text('$failed', style: AppTextStyles.h2),
+                          Text('$failed', style: AppTextStyles.h1),
+                          verticalSpace(4),
                           Text('Failed', style: AppTextStyles.label),
                         ],
                       ),

@@ -30,7 +30,7 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
     super.initState();
   }
 
-  void _handleBarcode(BarcodeCapture capture) async {
+  Future<void> _handleBarcode(BarcodeCapture capture) async {
     controller?.pause();
     final itsId = capture.barcodes.first.rawValue;
 

@@ -6,6 +6,7 @@ import '../../../../domain/entities/delivery.dart';
 import '../../../../utils/extensions.dart';
 import '../../../controllers/delivery_controller.dart';
 import '../../../styles/app_buttons.dart';
+import '../../../styles/app_chip.dart';
 import '../../../styles/app_colors.dart';
 import '../../../styles/app_text.dart';
 import 'failure_reason_sheet.dart';
@@ -13,7 +14,6 @@ import 'failure_reason_sheet.dart';
 Future<void> showDeliveryScanBottomSheet(BuildContext context, Delivery delivery) async {
   await showModalBottomSheet(
     context: context,
-    backgroundColor: AppColors.white,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
     useRootNavigator: true,
     showDragHandle: true,
@@ -51,11 +51,9 @@ class DeliveryScanSheet extends ConsumerWidget {
                   ],
                 ),
               ),
-              Chip(
-                padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 2.0),
-                label: Text(delivery.deliveryStatus.name.toUpperCase(), style: AppTextStyles.p6.fontS(10).bold),
+              AppChip(
+                label: delivery.deliveryStatus.name.toUpperCase(),
                 backgroundColor: delivery.deliveryStatus.color,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32.0)),
               ),
             ],
           ),
@@ -102,10 +100,12 @@ class DeliveryScanSheet extends ConsumerWidget {
                         ref.read(deliveryControllerProvider.notifier).markFailedDelivery(delivery, reason);
                         context
                           ..pop()
+                          ..pop()
                           ..pop();
                       });
                     },
-                    label: '❌ Failed to Deliver',
+                    icon: Icon(Icons.clear, color: AppColors.primaryColor),
+                    label: 'Failed to Deliver',
                   ),
                 ),
                 horizontalSpace(8),
@@ -113,9 +113,12 @@ class DeliveryScanSheet extends ConsumerWidget {
                   child: AppButton(
                     onPressed: () {
                       ref.read(deliveryControllerProvider.notifier).markDelivered(delivery);
-                      context.pop();
+                      context
+                        ..pop()
+                        ..pop();
                     },
-                    label: '✅️  Mark Delivered',
+                    icon: const Icon(Icons.check_rounded, color: AppColors.backgroundColor),
+                    label: 'Mark Delivered',
                   ),
                 ),
               ],

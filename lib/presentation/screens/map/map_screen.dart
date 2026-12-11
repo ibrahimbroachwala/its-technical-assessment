@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../providers/theme_provider.dart';
 import '../../../services/location/location_service.dart';
 import '../../controllers/delivery_controller.dart';
 import '../../styles/app_text.dart';
@@ -31,6 +32,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(themeProvider);
     final deliveries = ref.watch(deliveryControllerProvider);
     return Scaffold(
       appBar: AppBar(
@@ -70,13 +72,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             bottom: 0,
             child: SizedBox(
               width: MediaQuery.sizeOf(context).width,
-              height: 200,
+              height: 208,
               child: PageView.builder(
                 controller: pageController,
                 allowImplicitScrolling: true,
                 onPageChanged: (value) {
                   final userLocation = ref.watch(userLocationProvider);
-                  final deliveries = ref.watch(deliveriesSortedByDistanceProvider(userLocation.value));
+                  final deliveries = ref.watch(sortedDeliveriesByDistanceProvider(userLocation.value));
                   final delivery = deliveries[value];
                   mapController?.move(LatLng(delivery.position.latitude, delivery.position.longitude), 17);
                 },
@@ -86,7 +88,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     .maybeWhen(data: (data) => data.length, orElse: () => 0),
                 itemBuilder: (context, index) {
                   final userLocation = ref.watch(userLocationProvider);
-                  final deliveries = ref.watch(deliveriesSortedByDistanceProvider(userLocation.value));
+                  final deliveries = ref.watch(sortedDeliveriesByDistanceProvider(userLocation.value));
                   final delivery = deliveries[index];
                   return DeliveryCard(delivery: delivery);
                 },

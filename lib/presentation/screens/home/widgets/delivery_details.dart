@@ -10,8 +10,9 @@ import '../../../../domain/entities/delivery.dart';
 import '../../../../router/route_names.dart';
 import '../../../../services/location/location_service.dart';
 import '../../../../utils/extensions.dart';
-import '../../../controllers/delivery_controller.dart';
+
 import '../../../styles/app_buttons.dart';
+import '../../../styles/app_chip.dart';
 import '../../../styles/app_colors.dart';
 import '../../../styles/app_text.dart';
 
@@ -19,7 +20,7 @@ Future<void> showDeliveryDetailsBottomSheet(BuildContext context, Delivery deliv
   return showModalBottomSheet(
     constraints: BoxConstraints(minHeight: MediaQuery.sizeOf(context).height * 0.7),
     context: context,
-    backgroundColor: AppColors.white,
+
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
     useRootNavigator: true,
     isScrollControlled: true,
@@ -61,11 +62,9 @@ class DeliveryDetailsSheet extends ConsumerWidget {
                   ],
                 ),
               ),
-              Chip(
-                padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 2.0),
-                label: Text(delivery.deliveryStatus.name.toUpperCase(), style: AppTextStyles.p6.fontS(10).bold),
+              AppChip(
+                label: delivery.deliveryStatus.name.toUpperCase(),
                 backgroundColor: delivery.deliveryStatus.color,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32.0)),
               ),
             ],
           ),

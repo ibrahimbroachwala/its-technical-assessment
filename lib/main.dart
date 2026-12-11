@@ -10,8 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 
 import 'data/repositories/local_repository.dart';
-import 'domain/providers/shared_pref_provider.dart';
+import 'providers/shared_pref_provider.dart';
 import 'firebase_options.dart';
+import 'presentation/styles/app_colors.dart';
+import 'presentation/styles/app_theme.dart';
+import 'providers/theme_provider.dart';
 import 'router/app_router.dart';
 import 'services/logging_service/logger.dart';
 
@@ -48,6 +51,13 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
-    return MaterialApp.router(debugShowCheckedModeBanner: false, routerConfig: router);
+    final selectedThemeMode = ref.watch(themeProvider);
+    return MaterialApp.router(
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: selectedThemeMode,
+      debugShowCheckedModeBanner: false,
+      routerConfig: router,
+    );
   }
 }

@@ -15,7 +15,7 @@ class AppChip extends StatelessWidget {
       decoration: BoxDecoration(color: backgroundColor, borderRadius: BorderRadius.circular(32)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [Text(label, style: AppTextStyles.p6.bold)],
+        children: [Text(label, style: AppTextStyles.p6.bold.colored(Colors.black87))],
       ),
     );
   }

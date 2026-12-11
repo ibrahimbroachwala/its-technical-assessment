@@ -25,91 +25,94 @@ class DeliveryCard extends ConsumerWidget {
       onTap: () {
         showDeliveryDetailsBottomSheet(context, delivery);
       },
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.white),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: SizedBox(
+        height: 208,
+        child: Card(
+          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: .start,
               children: [
-                CircleAvatar(child: Text(delivery.name.substring(0, 1))),
-                horizontalSpace(8),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(delivery.name, style: AppTextStyles.p3),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CircleAvatar(child: Text(delivery.name.substring(0, 1))),
+                    horizontalSpace(8),
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(delivery.name, style: AppTextStyles.p2),
 
-                      Text('ITS ${delivery.hofIts}', style: AppTextStyles.p6),
-                    ],
-                  ),
+                          Text('ITS ${delivery.hofIts}', style: AppTextStyles.p5),
+                        ],
+                      ),
+                    ),
+                    AppChip(
+                      label: delivery.deliveryStatus.name.toUpperCase(),
+                      backgroundColor: delivery.deliveryStatus.color,
+                    ),
+                  ],
                 ),
-                AppChip(
-                  label: delivery.deliveryStatus.name.toUpperCase(),
-                  backgroundColor: delivery.deliveryStatus.color,
+                verticalSpace(8),
+                Text('📍 ${delivery.address}', style: AppTextStyles.p4),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final userLocation = ref.watch(userLocationProvider);
+                    final userLatLong = LatLong(
+                      latitude: userLocation.value?.latitude ?? 0,
+                      longitude: userLocation.value?.longitude ?? 0,
+                    );
+                    final deliveryLatLong = LatLong(
+                      latitude: delivery.position.latitude,
+                      longitude: delivery.position.longitude,
+                    );
+
+                    final showDistance = userLocation.value != null;
+                    final distance = distanceBetween(userLatLong, deliveryLatLong);
+
+                    return Text(
+                      !showDistance ? '➤ Fetching location...' : ' ➤ ${(distance / 1000).toStringAsFixed(2)}km away',
+                      style: AppTextStyles.p4,
+                    );
+                  },
+                ),
+
+                if (delivery.lastDeliveryAttempt?.failureReason != null) ...[
+                  Text('📄 ${delivery.lastDeliveryAttempt?.failureReason}', style: AppTextStyles.p4.bold),
+                  verticalSpace(8),
+                ],
+                Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Flexible(
+                      child: AppButton(
+                        backgroundColor: AppColors.secondaryColor,
+                        labelColor: AppColors.textColor,
+                        onPressed: () {
+                          launchMap(delivery.position);
+                        },
+                        label: '➤  Navigate',
+                      ),
+                    ),
+                    horizontalSpace(8),
+                    Flexible(
+                      child: AppButton(
+                        isDisabled: delivery.deliveryStatus == DeliveryStatus.delivered,
+                        onPressed: () {
+                          context.push(RouteNames.qr);
+                        },
+                        label: '⛶  Scan QR',
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            verticalSpace(8),
-            Text('📍 ${delivery.address}', style: AppTextStyles.p4),
-
-            Consumer(
-              builder: (context, ref, _) {
-                final userLocation = ref.watch(userLocationProvider);
-                final userLatLong = LatLong(
-                  latitude: userLocation.value?.latitude ?? 0,
-                  longitude: userLocation.value?.longitude ?? 0,
-                );
-                final deliveryLatLong = LatLong(
-                  latitude: delivery.position.latitude,
-                  longitude: delivery.position.longitude,
-                );
-
-                final showDistance = userLocation.value != null;
-                final distance = distanceBetween(userLatLong, deliveryLatLong);
-
-                return Text(
-                  !showDistance ? '➤ Fetching location...' : ' ➤ ${(distance / 1000).toStringAsFixed(2)}km away',
-                  style: AppTextStyles.label,
-                );
-              },
-            ),
-
-            if (delivery.lastDeliveryAttempt?.failureReason != null) ...[
-              Text('📄 ${delivery.lastDeliveryAttempt?.failureReason}', style: AppTextStyles.p4.bold),
-              verticalSpace(8),
-            ],
-            verticalSpace(8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Flexible(
-                  child: AppButton(
-                    backgroundColor: AppColors.secondaryColor,
-                    labelColor: AppColors.textColor,
-                    onPressed: () {
-                      launchMap(delivery.position);
-                    },
-                    label: '➤  Navigate',
-                  ),
-                ),
-                horizontalSpace(8),
-                Flexible(
-                  child: AppButton(
-                    isDisabled: delivery.deliveryStatus == DeliveryStatus.delivered,
-                    onPressed: () {
-                      context.push(RouteNames.qr);
-                    },
-                    label: '⛶  Scan QR',
-                  ),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );

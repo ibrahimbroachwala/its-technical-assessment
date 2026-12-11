@@ -5,7 +5,6 @@ import '../../../../domain/entities/sync_status.dart';
 import '../../../../services/connectivity/connectivity_service.dart';
 import '../../../../services/sync/sync_service.dart';
 import '../../../../utils/extensions.dart';
-import '../../../styles/app_colors.dart';
 import '../../../styles/app_text.dart';
 
 class SynCard extends ConsumerWidget {
@@ -20,9 +19,9 @@ class SynCard extends ConsumerWidget {
       isOnline = value;
     });
 
-    return Container(
+    return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: AppColors.white),
+
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(

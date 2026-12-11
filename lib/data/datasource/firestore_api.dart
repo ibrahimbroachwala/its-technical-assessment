@@ -1,4 +1,7 @@
+import 'dart:core';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../domain/entities/collections.dart';
 import '../../domain/entities/delivery.dart';
@@ -19,15 +22,20 @@ class FirestoreAPI {
       final oldDeliveryDoc = Delivery.fromMap(doc.data() as Map<String, dynamic>);
       final newDeliveryDoc = Delivery.fromMap(data);
 
+      logDebug(
+        'oldDeliveryDoc.lastDeliveryAttempt?.createdAt ${oldDeliveryDoc.lastDeliveryAttempt?.createdAt} ---- newDeliveryDoc.lastDeliveryAttempt?.createdAt ${newDeliveryDoc.lastDeliveryAttempt?.createdAt}',
+      );
       final result = oldDeliveryDoc.lastDeliveryAttempt?.createdAt.compareTo(
         newDeliveryDoc.lastDeliveryAttempt?.createdAt ?? DateTime.now(),
       );
 
-      if (result != null && result > 1) {
+      logDebug('date comparison result $result');
+
+      if (result != null && result > 0) {
         //return without saving since the old doc was saved after the new doc
         return;
       }
-
+      logDebug('Updating ${deliveryId} with status ${newDeliveryDoc.deliveryStatus}');
       transaction.set(docRef, data, SetOptions(merge: true));
     });
   }
@@ -48,6 +56,15 @@ class FirestoreAPI {
       );
     } catch (e) {
       logDebug('Error pushing deliveries: $e');
+    }
+  }
+
+  String? get userId => FirebaseAuth.instance.currentUser?.uid;
+  String? get email => FirebaseAuth.instance.currentUser?.email;
+
+  Future<void> updateFCMId(String id) async {
+    if (FirebaseAuth.instance.currentUser != null) {
+      await _firestore.collection(FirestoreCollections.user).doc(userId).set({'email': email, 'fid': id});
     }
   }
 }

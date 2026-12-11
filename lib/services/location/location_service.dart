@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:geolocator/geolocator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -88,25 +87,14 @@ Future<bool> checkLocationPermissions() async {
 // Source - https://stackoverflow.com/a/76783286
 // Posted by Carl Smith
 // Retrieved 2026-12-10, License - CC BY-SA 4.0
+
+//Only google maps for now
 Future<void> launchMap(LatLong location) async {
-  String appleUrl =
-      'https://maps.apple.com/?saddr=&daddr=${location.latitude},${location.longitude}&directionsmode=driving';
   String googleUrl = 'https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}';
 
-  Uri appleUri = Uri.parse(appleUrl);
   Uri googleUri = Uri.parse(googleUrl);
 
-  if (Platform.isIOS) {
-    if (await canLaunchUrl(appleUri)) {
-      await launchUrl(appleUri, mode: LaunchMode.externalApplication);
-    } else {
-      if (await canLaunchUrl(googleUri)) {
-        await launchUrl(googleUri, mode: LaunchMode.externalApplication);
-      }
-    }
-  } else {
-    if (await canLaunchUrl(googleUri)) {
-      await launchUrl(googleUri, mode: LaunchMode.externalApplication);
-    }
+  if (await canLaunchUrl(googleUri)) {
+    await launchUrl(googleUri, mode: LaunchMode.externalApplication);
   }
 }
