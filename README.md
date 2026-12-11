@@ -245,7 +245,7 @@ dev_dependencies:
 - password: `admin53`
 
 ## Testing Guide
-1. Install the APK / IPA from `release_builds/` folder / tester invite links.
+1. Install the APK/IPA from below links or join tester invites.
 2. Log in with email: `admin@dt.com` and password: `admin53`.
 3. Click the `Generate Deliveries` button to generate and push 20 delivery objects.
 4. Log in again as staff with email: `staff@dt.com` and password: `staff53`.
