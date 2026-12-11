@@ -227,7 +227,7 @@ dev_dependencies:
 
 
 # Video Demo Link
-- Link to be added, waiting on ios tesflight review to complete
+- [Watch walkthorugh demo](https://drive.google.com/file/d/1JDFQs0sLG5jnpDInKcZlSgJxTh8nbXTG/view?usp=sharing)
 
 <br>
 
