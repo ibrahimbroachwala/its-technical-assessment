@@ -20,5 +20,11 @@ class ThemeNotifier extends _$ThemeNotifier {
     await ref.read(sharedPreferencesProvider).setString(prefkey, mode.name);
   }
 
-  Future<void> toggleTheme() => setTheme(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+  Future<void> toggleTheme() {
+    final isDark =
+        state == ThemeMode.dark ||
+        (state == ThemeMode.system && WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark);
+
+    return setTheme(isDark ? ThemeMode.light : ThemeMode.dark);
+  }
 }

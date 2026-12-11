@@ -112,6 +112,7 @@ class DeliveryScanSheet extends ConsumerWidget {
                 horizontalSpace(8),
                 Flexible(
                   child: AppButton(
+                    isDisabled: delivery.deliveryStatus == DeliveryStatus.delivered,
                     onPressed: () {
                       ref.read(deliveryControllerProvider.notifier).markDelivered(delivery);
                       context

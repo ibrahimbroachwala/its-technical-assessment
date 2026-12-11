@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../domain/entities/delivery.dart';
 import '../../../../router/route_names.dart';
@@ -83,6 +84,13 @@ class DeliveryCard extends ConsumerWidget {
                 verticalSpace(8),
               ],
               verticalSpace(16),
+              if (isAdminCard && delivery.lastDeliveryAttempt?.createdAt != null) ...[
+                Text(
+                  '🕓 Attempted at: ${DateFormat('h:mm a MMM d, yy').format(delivery.lastDeliveryAttempt!.createdAt)}',
+                  style: AppTextStyles.p4,
+                ),
+                verticalSpace(16),
+              ],
               if (!isAdminCard)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,

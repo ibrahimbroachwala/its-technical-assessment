@@ -5,6 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 
@@ -32,10 +33,23 @@ void main() async {
       await Hive.openBox<String>(LocalDeliveryRepository.boxName);
       HiveLogger.level = HiveLoggerLevel.debug;
 
+      final config = PostHogConfig('phc_CGpkqArf2w2PApUay2spx9mtwzms6hmn2USNniZPHr2k');
+      config.host = 'https://us.i.posthog.com';
+
+      config.captureApplicationLifecycleEvents = true;
+
+      config.errorTrackingConfig
+        ..captureFlutterErrors = true
+        ..capturePlatformDispatcherErrors = true
+        ..captureIsolateErrors = true
+        ..captureNativeExceptions = true;
+
+      await Posthog().setup(config);
+
       runApp(
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-          child: const ToastificationWrapper(child: App()),
+          child: const ToastificationWrapper(child: PostHogWidget(child: App())),
         ),
       );
     },

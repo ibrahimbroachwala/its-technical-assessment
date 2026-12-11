@@ -14,6 +14,7 @@ import '../../controllers/delivery_controller.dart';
 import '../../styles/app_buttons.dart';
 import '../../styles/app_text.dart';
 import '../home/widgets/delivery_card.dart';
+import '../home/widgets/search_and_filter_bar.dart';
 import '../home/widgets/summary_card.dart';
 
 class AdminScreen extends ConsumerStatefulWidget {
@@ -102,6 +103,8 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                     Text('Deliveries assigned to Staff1', style: AppTextStyles.h3),
                     verticalSpace(16),
                     const SummaryCard(),
+                    verticalSpace(16),
+                    const SearchAndFilterBar(),
                     verticalSpace(16),
                     ListView.builder(
                       shrinkWrap: true,

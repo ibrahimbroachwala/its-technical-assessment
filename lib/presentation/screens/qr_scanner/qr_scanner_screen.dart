@@ -31,6 +31,13 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    controller?.dispose();
+    _subscription?.cancel();
+    super.dispose();
+  }
+
   Future<void> _handleBarcode(BarcodeCapture capture) async {
     unawaited(controller?.pause());
     final itsId = capture.barcodes.first.rawValue;
@@ -49,12 +56,6 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
         controller?.start();
       });
     }
-  }
-
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
   }
 
   @override
